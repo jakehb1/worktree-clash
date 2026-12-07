@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "worktree-clash"
+version = "0.1.0"
+description = "See which parallel agent worktrees and branches will collide before you merge them. Stdlib only."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Jakeh Bradley"}]
+requires-python = ">=3.8"
+dependencies = []
+
+[project.urls]
+Homepage = "https://a-l.studio"
+
+[project.scripts]
+worktree-clash = "worktreeclash.cli:main"
+
+[tool.setuptools]
+packages = ["worktreeclash"]

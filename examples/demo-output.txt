@@ -1,0 +1,25 @@
+$ python -m worktreeclash --demo
+demo repo: /tmp/worktree-clash-demo-XXXX/app (4 agent worktrees, agent-d has uncommitted edits)
+
+worktree-clash: 4 branches vs main
+  agent-a                1 file(s)
+  agent-b                1 file(s)
+  agent-c                1 file(s)
+  agent-d                3 file(s) (incl. uncommitted)
+
+[XX] CONFLICT agent-a <-> agent-b
+       app.py: conflicts  L2-3/L2-3
+[!!] RISK     agent-a <-> agent-c
+       app.py: edits within 3 lines, merges clean  L2-3/L5-5
+[~~] SHARED   agent-a <-> agent-d
+       app.py: same file, far apart
+[!!] RISK     agent-b <-> agent-c
+       app.py: edits within 3 lines, merges clean  L2-3/L5-5
+[~~] SHARED   agent-b <-> agent-d
+       app.py: same file, far apart
+[~~] SHARED   agent-c <-> agent-d
+       app.py: same file, far apart
+
+1 conflict, 2 risk, 3 shared-file, 0 clean pair(s)
+suggested merge order: agent-d -> agent-c -> agent-a -> agent-b
+(exit 1)
